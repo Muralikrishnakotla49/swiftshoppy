@@ -1,0 +1,229 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.storefront-container {
+  width: 100%;
+}
+
+/* Hero Banner */
+.store-hero {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-badge {
+  align-self: center;
+  background: rgba(245, 158, 11, 0.05);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: var(--color-warning);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  padding: 4px 12px;
+  font-weight: 700;
+  border-radius: 99px;
+  display: inline-flex;
+}
+
+.hero-content h1 {
+  font-size: 52px;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.hero-content p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Sidebar filter layout */
+.store-gallery-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  padding-top: 48px;
+  padding-bottom: 80px;
+}
+
+.filters-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  text-align: left;
+}
+
+.filter-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-input-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+.search-input-wrapper input {
+  padding-left: 44px;
+  font-size: 13px;
+}
+
+/* Category lists */
+.category-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category-btn {
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border-left: 2px solid transparent;
+  transition: var(--transition-fast);
+}
+
+.category-btn:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+  color: var(--text-primary);
+}
+
+.category-btn.active {
+  color: var(--text-primary);
+  font-weight: 700;
+  border-left-color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.reset-filters-btn {
+  padding: 10px;
+  font-size: 12px;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Catalog Grid */
+.catalog-grid-section {
+  width: 100%;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+/* No Results */
+.no-results-box {
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  padding: 80px 40px;
+  text-align: center;
+  gap: 16px;
+  border-radius: 4px;
+}
+
+.no-results-icon {
+  font-size: 64px;
+  color: var(--text-muted);
+}
+
+.no-results-box h4 {
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+.no-results-box p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+@media (max-width: 992px) {
+  .store-gallery-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .filters-sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .search-box-container, .sort-box-container {
+    flex: 1;
+    min-w: 200px;
+  }
+  .categories-list-box {
+    width: 100%;
+  }
+  .category-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .category-btn {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    padding: 8px 12px;
+  }
+  .category-btn.active {
+    border-bottom-color: var(--text-primary);
+    border-left-color: transparent;
+  }
+  .hero-content h1 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 576px) {
+  .filters-sidebar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-box-container, .sort-box-container {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .store-hero {
+    padding: 40px 16px;
+  }
+  .hero-content h1 {
+    font-size: 28px;
+  }
+  .catalog-grid {
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
